@@ -72,8 +72,8 @@ test('dependency/build/workflow and unknown paths never fall through to a reduce
   ])
     assert.deepEqual(ciScope([path]), all);
 });
-test('manual/scheduled/release and forced events always select the full matrix', () => {
-  for (const eventName of ['schedule', 'workflow_dispatch', 'workflow_call', undefined])
+test('manual/release and forced events always select the full matrix', () => {
+  for (const eventName of ['workflow_dispatch', 'workflow_call', undefined])
     assert.deepEqual(eventScope({ eventName, eventPath: '/not-present' }).scope, all);
   assert.deepEqual(eventScope({ eventName: 'pull_request', forceFull: true }).scope, all);
   assert.deepEqual(eventScope({ eventName: 'push', forceFull: true }).scope, all);

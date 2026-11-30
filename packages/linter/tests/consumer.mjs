@@ -124,7 +124,8 @@ try {
   // the documented npm opt-in using a real independent install, not workspace
   // resolution, under both supported ESLint majors.
   const application = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-  application.overrides = { 'minimatch@^10.0.0': '^11.0.3' };
+  // npm 10 needs the same override for both sides of a mixed 10.x/11.x tree.
+  application.overrides = { 'minimatch@10 || 11': '^11.0.3' };
   writeFileSync(join(root, 'package.json'), JSON.stringify(application));
   // npm 10 can retain the old nested resolution when an override is added
   // after installation. Update that dependency explicitly without deleting
