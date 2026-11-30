@@ -46,7 +46,7 @@ export function ciScope(paths, full = false) {
 
 export function eventScope({ eventName, eventPath, forceFull = false, cwd }) {
   if (forceFull || !['pull_request', 'push'].includes(eventName))
-    return { scope: complete(), reason: 'Full manual/scheduled/release verification' };
+    return { scope: complete(), reason: 'Full manual/release verification' };
   try {
     const event = JSON.parse(readFileSync(eventPath, 'utf8'));
     const validSha = (value) => /^[a-f0-9]{40}$/.test(value ?? '') && !/^0{40}$/.test(value);

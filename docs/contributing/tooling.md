@@ -90,7 +90,7 @@ The canonical site is `https://twill.evecalm.com` with a default base of `/`; se
 
 ## CI workflows
 
-`CI` uses conservative complete-diff change selection. Documentation-only PRs retain site/type/coverage/skill/browser checks. Code PRs retain full Linux verification and minimum-Node installed consumers; shell/compiler/runner/dependency/build changes also run real Linux glibc/musl, Mac and Windows process/runner contracts with x64/ARM64 Node. Unknown paths or missing history select everything. Scope-selection tests fail the stable required `verify` check on failure. Main, weekly, manual and release runs select all checks. Node dependency caches accelerate builds; no Rust toolchain, prebuilt addon or native artifact assembly is required. See [testing](testing.md).
+`CI` uses conservative complete-diff change selection. Documentation-only PRs retain site/type/coverage/skill/browser checks. Code PRs retain full Linux verification and minimum-Node installed consumers; shell/compiler/runner/dependency/build changes also run real Linux glibc/musl, Mac and Windows process/runner contracts with x64/ARM64 Node. Unknown paths or missing history select everything. Scope-selection tests fail the stable required `verify` check on failure. Main, manual and release runs select all checks. Node dependency caches accelerate builds; no Rust toolchain, prebuilt addon or native artifact assembly is required. See [testing](testing.md).
 
 The `Extended validation` workflow is manual: select compatibility checks for Windows, macOS, Node 24 and the minimum supported editor, or benchmarks for timing reports. Use it before a release and when changing platform-sensitive behavior.
 
